@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Now you are my girlfriend 💞</title>
+  <style>
+    :root{--bg1:#fff0f6;--bg2:#ffe6f0;--accent:#ff6b9a}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center}
+    .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;padding:24px}
+    .heart{width:200px;height:200px;position:relative}
+    .shape{position:absolute;width:140px;height:140px;background:linear-gradient(180deg,#ff9ab6,#ff6b9a);transform:rotate(-45deg);border-radius:50px 50px 0 0;margin:auto;inset:0;animation:beat 1.2s ease-in-out infinite}
+    .shape::before,.shape::after{content:'';position:absolute;width:140px;height:140px;background:linear-gradient(180deg,#ff9ab6,#ff6b9a);border-radius:50%}
+    .shape::before{top:-70px;left:0}
+    .shape::after{left:70px;top:0}
+    @keyframes beat{0%,100%{transform:scale(1) rotate(-45deg)}50%{transform:scale(1.1) rotate(-45deg)}}
+    h1{margin:0;font-size:32px;color:#6b0836}
+    .actions{display:flex;gap:20px}
+    button{padding:12px 20px;border-radius:12px;font-weight:700;border:none;cursor:pointer;font-size:16px}
+    .reject{background:transparent;border:2px solid #ff9ab6;color:#7a2346}
+    .accept{background:linear-gradient(90deg,#ff6b9a,#ff4b81);color:#fff;box-shadow:0 4px 10px rgba(255,107,154,0.4)}
+    .popup{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:white;padding:20px 30px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2);display:none;text-align:center}
+    .popup.show{display:block;animation:fade .3s}
+    @keyframes fade{from{opacity:0;transform:translate(-50%,-45%)}to{opacity:1;transform:translate(-50%,-50%)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="heart"><div class="shape"></div></div>
+    <h1>Now you are my girlfriend</h1>
+    <div class="actions">
+      <button class="reject" id="rejectBtn">❌ Tolak</button>
+      <button class="accept" id="acceptBtn">💞 Terima</button>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <strong>Oops, ini nggak bisa kak 😅</strong>
+    <div>Silakan pencet sebelahnya 💞</div>
+  </div>
+
+  <audio id="bgAudio" src="https://files.catbox.moe/o92hfs.mp4" autoplay loop playsinline></audio>
+
+  <script>
+    const audio = document.getElementById('bgAudio');
+    // paksa play otomatis di beberapa browser
+    audio.volume = 1.0;
+    audio.muted = true;
+    audio.play().then(()=>{
+      audio.muted = false;
+    }).catch(()=>{});
+
+    const popup = document.getElementById('popup');
+    document.getElementById('rejectBtn').addEventListener('click', ()=>{
+      popup.classList.add('show');
+      setTimeout(()=>popup.classList.remove('show'),2000);
+    });
+
+    document.getElementById('acceptBtn').addEventListener('click', ()=>{
+      window.location.href = 'https://wa.me/6281430089113?text=' + encodeURIComponent('yes i also want you to be mine');
+    });
+  </script>
+</body>
+</html>
